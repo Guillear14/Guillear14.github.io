@@ -7,6 +7,11 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
 
+        :root {
+            --grid-color: rgba(255, 255, 255, 0.04);
+            --main-color: #00f2fe;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -62,6 +67,22 @@
             color: #888;
             letter-spacing: 2px;
             text-transform: uppercase;
+        }
+
+        .terminal-loader {
+            width: 80%;
+            max-width: 600px;
+            height: 150px;
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            text-align: left;
+            overflow: hidden;
+            margin-bottom: 20px;
+            text-shadow: 0 0 5px #00ff00;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
         }
 
         /* Hero Section */
@@ -134,7 +155,7 @@
 
         /* Canvas Section */
         .canvas-container {
-            height: 1200vh; /* Long scroll for smooth animation */
+            height: 2500vh; /* Long scroll for smooth animation */
             position: relative;
             background: #000;
         }
@@ -179,6 +200,14 @@
             text-shadow: 0 4px 30px rgba(0,0,0,0.9);
             margin-bottom: 1rem;
             letter-spacing: -0.03em;
+            background: linear-gradient(to right, #ffffff, #8e2de2, #00f2fe, #ffffff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+        }
+        @keyframes shine {
+            to { background-position: 200% center; }
         }
         
         .text-step p {
@@ -262,6 +291,37 @@
             box-shadow: 0 10px 40px rgba(255, 0, 0, 0.4);
         }
 
+        .outro .btn-ig {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: #ffffff;
+            border: none;
+        }
+
+        .outro .btn-ig:hover {
+            box-shadow: 0 10px 40px rgba(220, 39, 67, 0.4);
+        }
+
+        .outro .btn-li {
+            background-color: #0a66c2;
+            color: #ffffff;
+            border: none;
+        }
+
+        .outro .btn-li:hover {
+            box-shadow: 0 10px 40px rgba(10, 102, 194, 0.4);
+        }
+
+        .outro .btn-tk {
+            background-color: #000000;
+            color: #ffffff;
+            border: 1px solid #333;
+        }
+
+        .outro .btn-tk:hover {
+            box-shadow: -5px 5px 20px rgba(0, 242, 254, 0.3), 5px -5px 20px rgba(254, 44, 85, 0.3);
+            border-color: #00f2fe;
+        }
+
         .footer-credits {
             position: absolute;
             bottom: 30px;
@@ -278,6 +338,219 @@
             .text-step h2 { font-size: 3rem; }
             .outro h2 { font-size: 3rem; }
         }
+
+        /* Ambient Blobs */
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.3;
+            animation: floatBlob 10s infinite alternate ease-in-out;
+        }
+        .blob-1 {
+            width: 400px; height: 400px;
+            background: #4a00e0;
+            top: 20%; left: 10%;
+        }
+        .blob-2 {
+            width: 300px; height: 300px;
+            background: #8e2de2;
+            bottom: 20%; right: 10%;
+        }
+        
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 50px) scale(1.2); }
+        }
+
+        /* Infinite Marquee */
+        .marquee-container {
+            width: 100vw;
+            overflow: hidden;
+            background: #ffffff;
+            color: #050505;
+            padding: 1.5rem 0;
+            position: relative;
+            z-index: 20;
+            transform: rotate(-2deg) scale(1.05);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+            margin-top: -50px;
+            margin-bottom: 50px;
+        }
+        .marquee-content {
+            display: flex;
+            width: max-content;
+            animation: marquee 15s linear infinite;
+        }
+        .marquee-content span {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 0 2rem;
+            white-space: nowrap;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Cinematic Grain */
+        .grain-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.05;
+            background: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+        }
+
+        /* Custom Cursor */
+        body { cursor: none; }
+        a, button, .step-btn { cursor: none; }
+        
+        .custom-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            background: rgba(255, 255, 255, 1);
+            transform: translate(-50%, -50%);
+            mix-blend-mode: difference;
+            transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1), height 0.3s cubic-bezier(0.25, 1, 0.5, 1), background 0.3s ease;
+        }
+
+        .custom-cursor.hover {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(2px);
+        }
+
+        /* Grid Background Pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        /* Glassmorphism Header */
+        header {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            mix-blend-mode: difference;
+        }
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+        }
+        .header-btn {
+            padding: 0.5rem 1.5rem;
+            border: 1px solid #fff;
+            border-radius: 50px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #4a00e0, #8e2de2, #00f2fe);
+            width: 0%;
+            z-index: 1001;
+        }
+
+        /* Highlight Selection */
+        ::selection {
+            background: #00f2fe;
+            color: #000;
+        }
+
+        /* System Status in Header */
+        .system-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: #ccc;
+            font-family: monospace;
+            text-transform: uppercase;
+        }
+        .pulse-dot {
+            width: 8px; height: 8px;
+            background: #00ff00;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00ff00;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Click Ripple Effect */
+        .click-ripple {
+            position: fixed;
+            border: 1px solid rgba(0, 242, 254, 0.8);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+        }
+
+        /* Side Text & Warp Filter */
+        .side-text {
+            position: fixed;
+            left: 20px;
+            bottom: 50px;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            color: #555;
+            z-index: 100;
+            text-transform: uppercase;
+            font-weight: 600;
+            mix-blend-mode: difference;
+            pointer-events: none;
+        }
+        .side-text span {
+            color: var(--main-color);
+            margin-top: 15px;
+            display: inline-block;
+        }
+        #sequence-canvas {
+            transition: filter 0.1s, transform 0.1s;
+        }
     </style>
     <!-- GSAP & ScrollTrigger -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
@@ -286,16 +559,27 @@
     <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js"></script>
 </head>
 <body>
+    <div class="side-text">Scroll to explore <span>·</span> G14</div>
+    <div class="scroll-progress" id="scroll-progress"></div>
+    <header>
+        <div class="logo">G14</div>
+        <div class="system-status"><div class="pulse-dot"></div> System_Online</div>
+        <a href="#outro" class="header-btn" id="contact-btn">Hablemos</a>
+    </header>
+    <div class="grain-overlay"></div>
+    <div class="custom-cursor" id="cursor"></div>
 
     <div id="loader">
-        <p>Cargando Experiencia Guillear14</p>
-        <div class="progress-bar">
+        <div class="terminal-loader" id="terminal-output"></div>
+        <div class="progress-bar" style="width: 300px;">
             <div class="progress" id="progress"></div>
         </div>
     </div>
 
     <section class="hero">
-        <h1 id="hero-title">Guillear14</h1>
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <h1 id="hero-title" data-value="Guillear14">Guillear14</h1>
         <p id="hero-desc">Desarrollador. Bienvenido a mi portfolio interactivo.</p>
         <div class="scroll-indicator" id="scroll-ind">
             <div class="mouse"><div class="wheel"></div></div>
@@ -329,15 +613,45 @@
                     <p>Scripting y automatización para máximo rendimiento del sistema.</p>
                     <a href="https://github.com/Guillear14/Win11-Optimizer" target="_blank" rel="noopener noreferrer" class="step-btn">Ver en GitHub</a>
                 </div>
+                <div class="text-step" id="step-6">
+                    <h2>Full Stack</h2>
+                    <p>Dominio en Frontend y Backend. Java, HTML, CSS y JS.</p>
+                </div>
+                <div class="text-step" id="step-7">
+                    <h2>Automatización</h2>
+                    <p>Creación de herramientas eficientes para agilizar flujos de trabajo.</p>
+                </div>
+                <div class="text-step" id="step-8">
+                    <h2>Rendimiento</h2>
+                    <p>Optimización máxima. Experiencias ultra fluidas y código ligero.</p>
+                </div>
+                <div class="text-step" id="step-9">
+                    <h2>Creador de Contenido</h2>
+                    <p>Comparto mis proyectos, mods y conocimientos en mi canal de YouTube "guilleton yt a".</p>
+                </div>
+                <div class="text-step" id="step-10">
+                    <h2>Desarrollo Multiplataforma</h2>
+                    <p>Especialización en DAM. Creación de aplicaciones nativas, gestión de bases de datos y consumo de APIs REST.</p>
+                </div>
             </div>
         </div>
     </section>
 
-    <section class="outro">
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span>· Java · Python · JS · Desarrollo Mobile · DAM · SQL · APIs REST · UX/UI </span>
+            <span>· Java · Python · JS · Desarrollo Mobile · DAM · SQL · APIs REST · UX/UI </span>
+        </div>
+    </div>
+
+    <section class="outro" id="outro">
         <h2>¿Listo para colaborar?</h2>
         <div class="social-links">
-            <a href="https://github.com/Guillear14" target="_blank" rel="noopener noreferrer" class="btn">GitHub: @Guillear14</a>
-            <a href="https://www.youtube.com/@guilletonyta6887" target="_blank" rel="noopener noreferrer" class="btn btn-yt">YouTube: guilleton yt a</a>
+            <a href="https://github.com/Guillear14" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
+            <a href="https://www.youtube.com/@guilletonyta6887" target="_blank" rel="noopener noreferrer" class="btn btn-yt">YouTube</a>
+            <a href="https://instagram.com/Guillear14" target="_blank" rel="noopener noreferrer" class="btn btn-ig">Instagram</a>
+            <a href="https://www.linkedin.com/in/guilleton-yt-a-812a26398/" target="_blank" rel="noopener noreferrer" class="btn btn-li">LinkedIn</a>
+            <a href="https://www.tiktok.com/@guilletonyta" target="_blank" rel="noopener noreferrer" class="btn btn-tk">TikTok</a>
         </div>
         <div class="footer-credits">
             <p>Diseñado y desarrollado por Guillear14 © 2026</p>
@@ -358,12 +672,51 @@
             infinite: false,
         });
 
-        lenis.on('scroll', ScrollTrigger.update);
+        lenis.on('scroll', (e) => {
+            ScrollTrigger.update();
+            
+            // Speed Warp / Motion Blur Effect
+            const speed = Math.abs(e.velocity);
+            const canvasEl = document.getElementById("sequence-canvas");
+            if (canvasEl) {
+                if (speed > 10) {
+                    const intensity = Math.min(speed / 100, 1);
+                    canvasEl.style.filter = `blur(${intensity * 3}px)`;
+                    canvasEl.style.transform = `scale(${1 + intensity * 0.02})`;
+                } else {
+                    canvasEl.style.filter = 'none';
+                    canvasEl.style.transform = 'scale(1)';
+                }
+            }
+        });
 
         gsap.ticker.add((time)=>{
             lenis.raf(time * 1000);
         });
         gsap.ticker.lagSmoothing(0, 0);
+
+        // Matrix Easter Egg
+        let typedCode = "";
+        window.addEventListener('keydown', (e) => {
+            typedCode += e.key.toLowerCase();
+            if (typedCode.includes('java') || typedCode.includes('hack')) {
+                document.documentElement.style.setProperty('--grid-color', 'rgba(0, 255, 0, 0.2)');
+                document.documentElement.style.setProperty('--main-color', '#00ff00');
+                const pulse = document.querySelector('.pulse-dot');
+                if(pulse) {
+                    pulse.style.background = '#00ff00';
+                    pulse.style.boxShadow = '0 0 10px #00ff00';
+                }
+                const sp = document.getElementById('scroll-progress');
+                if(sp) sp.style.background = '#00ff00';
+                const ts = document.querySelectorAll('.text-step h2');
+                ts.forEach(el => {
+                    el.style.backgroundImage = 'linear-gradient(to right, #ffffff, #00ff00, #00ff00, #ffffff)';
+                });
+                typedCode = ""; 
+            }
+            if(typedCode.length > 10) typedCode = typedCode.substring(1);
+        });
 
         // 2. Preload Images
         const canvas = document.getElementById("sequence-canvas");
@@ -387,6 +740,32 @@
 
         const progressEl = document.getElementById('progress');
         const loaderEl = document.getElementById('loader');
+
+        // Terminal Boot Sequence
+        const terminalOutput = document.getElementById('terminal-output');
+        const bootLines = [
+            "[SYSTEM] Inicializando núcleo v2.4...",
+            "[OK] Memoria asignada correctamente.",
+            "[INFO] Conectando a servidores proxy...",
+            "[OK] Red establecida. Latencia: 12ms",
+            "[SYSTEM] Descargando módulos gráficos (GSAP/WebGL)...",
+            "[INFO] Decodificando secuencias ultra-fluidas...",
+            "[WARN] Detectando anomalías AntiGravedad...",
+            "[OK] Parámetros físicos sobrescritos.",
+            "[SYSTEM] Protocolo de acceso de Administrador iniciado...",
+            "[INFO] Bienvenido, Guillear14."
+        ];
+        let lineIndex = 0;
+        const printLine = () => {
+            if (lineIndex < bootLines.length && loaderEl.style.display !== 'none') {
+                const p = document.createElement('div');
+                p.textContent = bootLines[lineIndex];
+                terminalOutput.appendChild(p);
+                lineIndex++;
+                setTimeout(printLine, Math.random() * 200 + 50);
+            }
+        };
+        printLine();
 
         for (let i = 1; i <= frameCount; i++) {
             const img = new Image();
@@ -486,7 +865,7 @@
                 snap: "frame",
                 ease: "none",
                 onUpdate: render,
-                duration: 16
+                duration: 31
             }, 0);
 
             // Overlay Texts appearing and disappearing
@@ -503,8 +882,153 @@
               .to("#step-4", { y: -40, opacity: 0, duration: 1 }, 12)
               
               .to("#step-5", { y: -20, opacity: 1, duration: 1 }, 13)
-              .to("#step-5", { y: -40, opacity: 0, duration: 1 }, 15);
+              .to("#step-5", { y: -40, opacity: 0, duration: 1 }, 15)
+              
+              .to("#step-6", { y: -20, opacity: 1, duration: 1 }, 16)
+              .to("#step-6", { y: -40, opacity: 0, duration: 1 }, 18)
+              
+              .to("#step-7", { y: -20, opacity: 1, duration: 1 }, 19)
+              .to("#step-7", { y: -40, opacity: 0, duration: 1 }, 21)
+              
+              .to("#step-8", { y: -20, opacity: 1, duration: 1 }, 22)
+              .to("#step-8", { y: -40, opacity: 0, duration: 1 }, 24)
+              
+              .to("#step-9", { y: -20, opacity: 1, duration: 1 }, 25)
+              .to("#step-9", { y: -40, opacity: 0, duration: 1 }, 27)
+              
+              .to("#step-10", { y: -20, opacity: 1, duration: 1 }, 28)
+              .to("#step-10", { y: -40, opacity: 0, duration: 1 }, 30);
         }
+
+        // --- Custom Cursor & Interactive Effects ---
+        const cursor = document.getElementById('cursor');
+        
+        window.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, {
+                x: e.clientX,
+                y: e.clientY,
+                duration: 0.15,
+                ease: "power2.out"
+            });
+            
+            // Hero Parallax & 3D Tilt effect
+            const xNorm = (e.clientX / window.innerWidth - 0.5);
+            const yNorm = (e.clientY / window.innerHeight - 0.5);
+            
+            gsap.to(".hero h1", {
+                x: -xNorm * 60,
+                y: -yNorm * 60,
+                rotationY: xNorm * 20,
+                rotationX: -yNorm * 20,
+                duration: 1.5,
+                ease: "power3.out",
+                transformPerspective: 1000,
+                transformOrigin: "center center"
+            });
+            gsap.to(".hero p", {
+                x: -xNorm * 30,
+                y: -yNorm * 30,
+                duration: 1.5,
+                ease: "power3.out"
+            });
+        });
+
+        // Magnetic Buttons Logic
+        const magnets = document.querySelectorAll('.btn');
+        magnets.forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = (e.clientX - rect.left - rect.width / 2) * 0.4;
+                const y = (e.clientY - rect.top - rect.height / 2) * 0.4;
+                gsap.to(btn, { x: x, y: y, duration: 0.3, ease: "power2.out" });
+            });
+            btn.addEventListener('mouseleave', () => {
+                gsap.to(btn, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, 0.3)" });
+            });
+        });
+
+        // Hover events for custom cursor
+        const interactables = document.querySelectorAll('a, button, .step-btn, .text-step h2, .outro h2, #hero-title');
+        interactables.forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+
+        // Hacker Text Scramble Effect
+        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const title = document.querySelector("#hero-title");
+        let scrambleInterval = null;
+        
+        title.addEventListener("mouseenter", event => {  
+            let iteration = 0;
+            clearInterval(scrambleInterval);
+            
+            scrambleInterval = setInterval(() => {
+                event.target.innerText = event.target.innerText
+                .split("")
+                .map((letter, index) => {
+                    if(index < iteration) {
+                        return event.target.dataset.value[index];
+                    }
+                    return letters[Math.floor(Math.random() * 26)];
+                })
+                .join("");
+                
+                if(iteration >= event.target.dataset.value.length){ 
+                    clearInterval(scrambleInterval);
+                }
+                iteration += 1 / 3;
+            }, 30);
+        });
+
+        // Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = (scrollTop / scrollHeight) * 100;
+            document.getElementById('scroll-progress').style.width = progress + '%';
+        });
+
+        // Web Audio API Hover Sounds
+        let audioCtx;
+        function playHoverSound() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.1);
+            
+            gainNode.gain.setValueAtTime(0.02, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+            
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.1);
+        }
+
+        interactables.forEach(el => {
+            el.addEventListener('mouseenter', playHoverSound);
+        });
+
+        // Click Ripple Explosion
+        window.addEventListener('click', (e) => {
+            const ripple = document.createElement('div');
+            ripple.classList.add('click-ripple');
+            ripple.style.left = e.clientX + 'px';
+            ripple.style.top = e.clientY + 'px';
+            document.body.appendChild(ripple);
+            
+            gsap.fromTo(ripple, 
+                { width: 0, height: 0, opacity: 1 }, 
+                { width: 120, height: 120, opacity: 0, duration: 0.5, ease: "power2.out", onComplete: () => ripple.remove() }
+            );
+        });
     </script>
 </body>
 </html>
